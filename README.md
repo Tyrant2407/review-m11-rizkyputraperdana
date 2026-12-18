@@ -51,12 +51,18 @@ Tidak semua prediksi AI yang memiliki skor kepercayaan rendah harus langsung dib
 
 ## 8. Uji Coba di Google Colab
 
-**Notebook yang dicoba:** `tutorials/bytetrack.ipynb` dari repositori resmi ByteTrack (`https://colab.research.google.com/github/ifzhang/ByteTrack/blob/main/tutorials/bytetrack.ipynb`).
+**Notebook yang dicoba:** `tutorials/bytetrack.ipynb` dari repositori `https://github.com/FoundationVision/ByteTrack` (dijalankan dengan runtime GPU T4).
 
-*(Seret/drag-and-drop file screenshot hasil Colab Anda ke sini saat mengedit README di GitHub, tunggu sampai muncul format `![image](https://...)`, lalu hapus kalimat ini.)*
+*(Seret/drag-and-drop screenshot hasil uji coba Colab Anda ke sini)*
 
-Catatan uji coba:
-> *(Tulis singkat hasil uji coba Anda di sini. Jika muncul error saat instalasi atau eksekusi, tuliskan pesan error-nya dan langkah perbaikan yang sudah Anda coba.)*
+**Kendala (Error) dan Perbaikan yang Dilakukan:**
+> 1. **Error instalasi dependensi:** Perintah `pip3 install -r requirements.txt` gagal karena `onnxruntime==1.8.0` tidak tersedia di Google Colab terbaru (Python 3.13), sehingga library lain seperti `loguru` ikut batal terinstal dan memunculkan `ModuleNotFoundError: No module named 'loguru'` serta `NameError: name 'found' is not defined`.
+>    - **Perbaikan:** Menginstal library yang dibutuhkan secara langsung tanpa `onnxruntime==1.8.0` (`cython_bbox`, `loguru`, `thop`, `ninja`, `lap`, `motmetrics`, `filterpy`).
+> 2. **Error `setup.py develop`:** Instalasi paket `yolox` gagal karena perintah `develop` sudah tidak didukung pada `setuptools` versi terbaru.
+>    - **Perbaikan:** Menjalankan skrip inferensi `tools/demo_track.py` menggunakan awalan `PYTHONPATH=.` agar modul `yolox` langsung terbaca.
+> 3. **Kompatibilitas NumPy & PyTorch terbaru:** Menyesuaikan alias `np.float`/`np.int`/`np.bool` untuk NumPy 2.x serta menambahkan `weights_only=False` pada `torch.load()` untuk PyTorch 2.6+.
+>
+> Setelah perbaikan tersebut, proses inferensi pelacakan objek pada video demo dapat berjalan dan menghasilkan video output dengan *bounding box* serta ID objek.
 
 ## 9. Sumber
 1. Zhang, Y., Sun, P., Jiang, Y., Yu, D., Weng, F., Yuan, Z., Luo, P., Liu, W., & Wang, X. (2022). ByteTrack: Multi-Object Tracking by Associating Every Detection Box. *European Conference on Computer Vision (ECCV) 2022*, 1–21. https://doi.org/10.1007/978-3-031-20047-2_1
