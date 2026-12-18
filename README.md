@@ -1,8 +1,7 @@
-<img width="686" height="742" alt="image" src="https://github.com/user-attachments/assets/2b6b321a-4523-4798-9b19-d0391082d478" /># Review Paper dan GitHub: Pelacakan Banyak Objek pada Video dengan ByteTrack
 
-**Nama:** [Isi Nama Anda]  
-**NPM:** [Isi NPM Anda]  
-**Mata kuliah:** Implementasi AI – Pertemuan 11
+**Nama:** Rizky Putra Perdana  
+**NPM:** 1052600047
+**Mata kuliah:** The implementation of Artificial IntelligenceI – Pertemuan 11
 
 ---
 
